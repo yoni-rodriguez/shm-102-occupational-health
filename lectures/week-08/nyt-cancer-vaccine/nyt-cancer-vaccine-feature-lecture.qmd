@@ -1,0 +1,668 @@
+---
+title: "SHM 102: Occupational Health"
+subtitle: "Feature Lecture: Cancer Vaccines and the Future of Immunotherapy"
+author: "Yoni Rodriguez"
+date: "Fall 2026"
+format:
+  html:
+    toc: true
+    toc-location: right
+    smooth-scroll: true
+    code-fold: true
+    embed-resources: true
+    lightbox: true
+  pdf:
+    toc: true
+    documentclass: scrartcl
+    geometry:
+      - margin=0.75in
+editor: visual
+---
+
+```{=html}
+<style>
+
+/* =========================================================
+   Typography
+   ========================================================= */
+
+body {
+  color: #212529;
+}
+
+
+/* =========================================================
+   Responsive Mobile Layout
+   Stack ALL Quarto columns on narrow screens
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .columns {
+    display: block !important;
+  }
+
+  .columns > .column {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+
+  .columns > .column:empty {
+    display: none !important;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  p,
+  li,
+  figcaption {
+    overflow-wrap: anywhere;
+  }
+
+}
+
+
+/* =========================================================
+   Poll Everywhere Layout
+   Keep questions left and QR code right
+   ========================================================= */
+
+@media (min-width: 769px) {
+
+  .poll-columns {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 24px;
+  }
+
+  .poll-columns > .column {
+    flex: initial !important;
+  }
+
+}
+
+
+/* =========================================================
+   Historical Timeline
+   ========================================================= */
+
+.history-timeline {
+  display: flex;
+  overflow-x: auto;
+  gap: 0;
+  padding: 38px 0 20px;
+  margin: 20px 0;
+}
+
+.history-event {
+  flex: 1 0 115px;
+  min-width: 115px;
+  text-align: center;
+  position: relative;
+  border-top: 3px solid #8495a5;
+  padding: 22px 7px 0;
+}
+
+.history-event::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #8495a5;
+}
+
+.history-event.current {
+  border-top-color: #b46c36;
+}
+
+.history-event.current::before {
+  background: #b46c36;
+}
+
+.history-lecture {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #566b7d;
+}
+
+.history-name {
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-top: 7px;
+}
+
+.history-date {
+  font-size: 0.78rem;
+  color: #606b74;
+}
+
+.history-current-label {
+  position: absolute;
+  top: -39px;
+  left: 0;
+  right: 0;
+  color: #a55a22;
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+@media print {
+
+  .history-timeline {
+    overflow: visible;
+  }
+
+  .history-event {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 3px;
+    padding-right: 3px;
+  }
+
+  .history-name {
+    font-size: 0.72rem;
+  }
+
+  .history-date {
+    font-size: 0.65rem;
+  }
+
+}
+
+
+/* =========================================================
+   Featured Question Section
+   ========================================================= */
+
+.question-highlight {
+  background-color: #343a40;
+  color: #ffffff;
+  padding: 32px 38px;
+  border-radius: 12px;
+  margin: 28px 0;
+  border-left: 6px solid #f4c542;
+}
+
+.question-highlight h1,
+.question-highlight h2,
+.question-highlight h3 {
+  color: #f4c542 !important;
+}
+
+.question-highlight p,
+.question-highlight p strong {
+  color: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+
+  .question-highlight {
+    padding: 22px 20px;
+  }
+
+}
+
+
+/* =========================================================
+   Smallpox Timeline
+   ========================================================= */
+
+.smallpox-timeline {
+  border-left: 3px solid #8495a5;
+  margin: 28px 0 28px 16px;
+  padding-left: 26px;
+}
+
+.smallpox-milestone {
+  position: relative;
+  margin-bottom: 23px;
+}
+
+.smallpox-milestone::before {
+  content: "";
+  position: absolute;
+  left: -35px;
+  top: 5px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #8495a5;
+  border: 3px solid white;
+}
+
+.smallpox-century {
+  font-weight: 800;
+  color: #9a552b;
+  margin-bottom: 5px;
+}
+
+.smallpox-description {
+  color: #212529;
+  line-height: 1.55;
+}
+
+@media (max-width: 768px) {
+
+  .smallpox-timeline {
+    margin-left: 9px;
+    padding-left: 20px;
+  }
+
+  .smallpox-milestone::before {
+    left: -29px;
+  }
+
+}
+
+
+/* =========================================================
+   Align Historical Section Headings with Images
+   ========================================================= */
+
+.ancient-egypt-layout {
+  align-items: flex-start !important;
+}
+
+.ancient-egypt-layout .history-text-column h3:first-of-type {
+  margin-top: 0 !important;
+  margin-block-start: 0 !important;
+  padding-top: 0 !important;
+}
+
+.ancient-egypt-layout .history-text-column {
+  padding-top: 0 !important;
+}
+
+
+/* Equal-height cowpox images */
+
+img.cowpox-equal-height {
+  width: 100%;
+  height: 280px;
+  object-fit: contain;
+}
+
+
+/* =========================================================
+   Guest Lecture: Red Content Warning Callout
+   ========================================================= */
+
+.callout.callout-warning {
+  border-color: #b42318 !important;
+  border-left: 5px solid #b42318 !important;
+}
+
+.callout.callout-warning > .callout-header {
+  background-color: #fce8e6 !important;
+  color: #8f2118 !important;
+}
+
+.callout.callout-warning .callout-title {
+  color: #8f2118 !important;
+}
+
+.callout.callout-warning .callout-icon::before {
+  color: #b42318 !important;
+}
+
+
+/* =========================================================
+   Guest Lecture: Embedded Video
+   ========================================================= */
+
+.lecture-video {
+  max-width: 900px;
+  margin: 24px auto;
+}
+
+.lecture-video video {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background-color: #000000;
+}
+
+.video-caption {
+  font-size: 0.85rem;
+  color: #606b74;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   Poll Everywhere QR Image
+   ========================================================= */
+
+.poll-qr img {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.poll-qr {
+  text-align: center;
+}
+
+</style>
+```
+
+## SHM 102: Occupational Health
+
+### Feature Lecture: The New York Times: Finally, a Vaccine for Cancer
+
+**Final Feature Lecture · Fall 2026**
+
+Yoni Rodriguez\
+Engineering Technologies, Safety, and Construction\
+Central Washington University\
+[Yoni.Rodriguez\@cwu.edu](mailto:Yoni.Rodriguez@cwu.edu)
+
+------------------------------------------------------------------------
+
+::: {.callout-note appearance="default" icon="true"}
+## Featured Reporting and Alternative Participation
+
+This lecture discusses cancer diagnoses, treatment, recurrence, and survival. Students who prefer not to listen to the podcast or participate in the accompanying discussion may read the background articles independently and speak with Professor Rodriguez about an alternative way to demonstrate participation.
+
+**Podcast:** [*The Daily*: Finally, a Vaccine for Cancer (November 16, 2026)](https://www.nytimes.com/2026/11/16/podcasts/the-daily/vaccine-cancer-melanoma.html?eafs_enabled=false)
+
+**Background reading:**
+
+1.  [*Cancer Vaccine Cuts the Risk of Melanoma Recurrence, Drug Makers Report* (October 22, 2026)](https://www.nytimes.com/2026/10/22/well/cancer-vaccine-melanoma-merck-moderna.html)
+2.  [*First-of-Its-Kind Vaccine Ushers in New Hope for Cancer Patients* (October 23, 2026)](https://www.nytimes.com/2026/10/23/well/cancer-vaccine-melanoma-study.html)
+
+The background articles are also provided as PDF readings in the course materials.
+:::
+
+# Featured Media: The Daily
+
+The November 16, 2026 episode features host Michael Barbaro speaking with health reporter Nina Agrawal about personalized cancer vaccines, the melanoma clinical trial, and the possibility of future preventive vaccines.
+
+[Listen to the podcast on The New York Times](https://www.nytimes.com/2026/11/16/podcasts/the-daily/vaccine-cancer-melanoma.html?eafs_enabled=false)
+
+**Guiding question:** How can a vaccine be used *after* a person develops cancer, and what evidence would demonstrate that it improves patient outcomes?
+
+::: {.callout-note collapse="true"}
+## Answer and explanation
+
+A therapeutic vaccine can introduce mRNA instructions for tumor-specific antigens, prompting an immune response against cells carrying those targets. To demonstrate clinical benefit, researchers compare outcomes in randomized groups receiving otherwise comparable care, including cancer recurrence, distant spread, adverse effects, and ultimately overall survival. A biological immune response alone does not establish improved patient outcomes.
+:::
+
+![Deanna Donegan, featured in the New York Times cancer vaccine reporting. Photograph: The New York Times; credit and permission details should be checked against the original article.](nyt-cancer-vaccine-deanna-donegan.jpg){#fig-cancer-vaccine-intro fig-alt="Deanna Donegan, featured in New York Times reporting about cancer vaccines" width="85%" fig-align="center"}
+
+# Introduction: Connecting Our First and Final Lectures
+
+Earlier in SHM 102, we examined infectious disease, smallpox, variolation, vaccination, and the development of public health prevention. Traditional preventive vaccination trains the immune system to recognize a pathogen before an infection occurs.
+
+This feature lecture explores a different application of immunology: teaching the immune system to recognize abnormal proteins produced by a person's cancer. The experimental melanoma vaccine is **therapeutic**: it is administered to people who have already been diagnosed and treated surgically, with the goal of reducing recurrence.
+
+::: callout-important
+## Three Concepts to Distinguish
+
+- **Preventive infectious-disease vaccination:** aims to prevent an infection or its consequences before disease develops.
+- **Therapeutic cancer vaccination:** aims to help the immune system recognize and attack cancer after diagnosis.
+- **Preventive cancer vaccination:** aims to prevent a cancer from forming. Some vaccines already reduce cancer risk by preventing cancer-causing infections, such as HPV and hepatitis B; the personalized melanoma vaccine discussed here is not one of them.
+:::
+
+# Understanding Melanoma and Cancer Recurrence
+
+Melanoma is a form of skin cancer. Even after a tumor is surgically removed, cancer cells may remain undetected and later cause recurrence or spread to other parts of the body (metastasis).
+
+The trial described in the reporting focuses on patients whose tumors were surgically removed and who remained at risk for recurrence. This creates an opportunity for a vaccine to help the immune system recognize residual or returning cancer cells.
+
+**Discussion:** Why might it be easier to prevent recurrence after surgery than to use a vaccine to shrink a large, established tumor?
+
+::: {.callout-note collapse="true"}
+## Answer and explanation
+
+Surgery reduces the number of cancer cells the immune system must control. A large established tumor may contain diverse cell populations and develop a local environment that suppresses immune activity. A vaccine may therefore have a better opportunity to target small amounts of residual disease, although this is not guaranteed for every patient or cancer.
+:::
+
+# The Biology Behind Cancer Vaccines
+
+Before we examine the clinical trial, we need to understand **why a cancer vaccine is biologically challenging** and how the immune system can be trained to recognize a patient's own cancer cells.
+
+## 1. What Is Cancer at the Cellular Level?
+
+Our bodies contain trillions of cells. Most cells follow carefully regulated instructions that control when they grow, divide, repair damage, and die. These instructions are encoded in **DNA**, the genetic material inside cells.
+
+Cancer develops when a cell accumulates genetic and other molecular changes that disrupt normal growth controls. The altered cell may divide when it should not, avoid programmed cell death, and eventually form a tumor. Cancer is **not an infectious pathogen**: the tumor originates from the patient's own cells.
+
+- **DNA:** stores genetic instructions.
+- **Mutation:** a change in DNA sequence. Some mutations change the proteins a cell makes; many do not.
+- **Protein:** a molecule built from amino acids that performs structural or functional work in cells.
+- **Tumor:** an abnormal growth of cells; malignant tumors can invade surrounding tissue or spread.
+
+**Think about it:** Why is it more difficult for the immune system to distinguish a cancer cell from a healthy cell than to distinguish a bacterium from a human cell?
+
+::: {.callout-note collapse="true"}
+## Answer and explanation
+
+Cancer cells arise from the patient’s own tissues and retain many of the same molecules as healthy cells. Bacteria are biologically distinct organisms with many recognizable foreign molecular structures. The immune system must therefore identify relatively subtle cancer-specific changes without attacking healthy tissue. Some tumor mutations create neoantigens that help make this distinction possible.
+:::
+
+## 2. How Does the Immune System Recognize a Threat?
+
+The immune system uses multiple cell types to detect abnormal or foreign material. Of particular importance here are **T lymphocytes (T cells)**, which can recognize short fragments of proteins called **peptides** when they are displayed on the surface of cells by **major histocompatibility complex (MHC)** molecules (called HLA molecules in humans).
+
+A useful simplified sequence is:
+
+1.  A cell produces proteins and breaks some of them into small peptide fragments.
+2.  The cell displays selected peptides on MHC molecules at its surface.
+3.  A T cell's receptor can recognize a particular peptide–MHC combination.
+4.  With the right activation signals, cytotoxic **CD8 T cells** can kill cells displaying a recognized target.
+
+This is more precise than saying that the immune system simply recognizes any abnormal protein floating on a cancer cell's surface. **T cells generally recognize peptide fragments presented by MHC molecules.**
+
+## 3. What Are Neoantigens?
+
+A mutation in a cancer cell can sometimes change the amino acid sequence of a protein. That changed protein can generate a new peptide, called a **neoantigen**, that was not present in the same form in healthy cells.
+
+The podcast describes these targets as **enemy flags**. The analogy is useful, but it has limits: a mutation does not automatically produce a useful immune target. The altered peptide must be produced, processed, presented by the patient's HLA molecules, and recognized by T cells.
+
+Melanoma often contains many mutations, partly because ultraviolet radiation can damage DNA. This gives researchers a larger pool of possible neoantigens to evaluate. Other cancers may have fewer recognizable targets, which is one reason results may not generalize across cancer types.
+
+## 4. What Does mRNA Actually Do?
+
+**Messenger RNA (mRNA)** is a temporary set of instructions that cells use to make proteins. It is not the same thing as DNA, and the vaccine is not designed to rewrite the patient's genome.
+
+The normal information flow can be summarized as:
+
+**DNA → mRNA → protein**
+
+For the personalized vaccine, scientists make synthetic mRNA encoding selected tumor-specific targets. After vaccination, some cells take up the mRNA, make the encoded proteins, process them into peptides, and present them to immune cells. This helps stimulate T-cell responses against the selected targets.
+
+::: callout-tip
+## What the Vaccine Does Not Contain
+
+The experimental vaccine does **not** inject a live melanoma tumor into the patient. It delivers mRNA instructions for selected antigens. The goal is to train an immune response that can recognize cells carrying those tumor-associated targets.
+:::
+
+# How a Personalized mRNA Cancer Vaccine Works
+
+## Step-by-Step: From Tumor to Individualized Vaccine
+
+1.  **Surgical removal:** The patient's melanoma is removed, providing tumor tissue for testing and reducing the amount of cancer remaining.
+2.  **Genetic sequencing:** Scientists analyze tumor DNA and compare it with normal DNA to identify mutations specific to the tumor.
+3.  **Target prediction:** Computational tools predict which mutated protein fragments could be presented by the patient's HLA molecules and recognized by T cells.
+4.  **Personalized vaccine design:** Scientists select up to **34 neoantigen targets** and manufacture mRNA encoding them for that patient.
+5.  **Vaccination:** The mRNA is delivered into the body. Cells use it to make the selected antigens, which can be presented to immune cells.
+6.  **Immune activation:** Antigen-presenting cells help activate and expand T cells that recognize the chosen neoantigens.
+7.  **Immune surveillance:** Those T cells may recognize and attack residual melanoma cells or melanoma cells that reappear after surgery.
+
+**Important:** This process is personalized because the relevant tumor mutations and immune targets differ from patient to patient.
+
+## 5. Why Add a Checkpoint Inhibitor?
+
+The immune system has built-in regulatory signals that prevent excessive or misdirected responses. Some cancer cells exploit these **immune checkpoints** to weaken T-cell activity.
+
+The melanoma trial combines the vaccine with **pembrolizumab (Keytruda)**, a drug that blocks the **PD-1** checkpoint receptor on T cells. By interrupting inhibitory signaling, pembrolizumab can help T cells remain active against cancer.
+
+::: callout-note
+## Analogy: Recognizing a Target and Releasing the Brakes
+
+- **Personalized vaccine:** helps teach the immune system **which cancer-associated targets to recognize**.
+- **Pembrolizumab:** helps **release one set of inhibitory brakes** on T cells.
+
+The two strategies serve different functions. The trial evaluates their **combined effect**, not the vaccine's effect by itself.
+:::
+
+## Check Your Understanding
+
+1.  **Why is a vaccine designed for one person's melanoma not necessarily effective for another person's melanoma?**
+
+    **Answer:** Different tumors contain different mutations and produce different potential neoantigens. Patients also differ in their HLA molecules, which influence which peptides their T cells can recognize. A personalized vaccine is designed around that specific tumor and patient.
+
+2.  **How do DNA mutations, mRNA, proteins, neoantigens, and T cells connect in this process?**
+
+    **Answer:** Tumor DNA mutations may change the amino acid sequences of proteins, creating neoantigens. Researchers identify promising targets and encode them in vaccine mRNA. Cells translate that mRNA into proteins, process them into peptides, and present them to T cells. Activated T cells may then recognize and attack tumor cells displaying those targets.
+
+3.  **Why might a vaccine work better after surgical removal of a tumor than against a large, established tumor?**
+
+    **Answer:** Surgery lowers tumor burden. The immune system may be better able to control small numbers of remaining cells than a large tumor that has evolved mechanisms of immune evasion. This is a rationale for the study design, not proof that every post-surgical vaccine will work.
+
+4.  **Why does blocking PD-1 not guarantee that every cancer cell will be destroyed?**
+
+    **Answer:** Removing one inhibitory signal does not ensure that T cells can recognize every tumor cell. Tumors may lack the targeted antigen, fail to present it effectively, or use other suppressive pathways. Patients also vary in their immune responses.
+
+# The Melanoma Clinical Trial: What Was Tested?
+
+According to the October 22 and 23 reporting, the trial enrolled **1,137 patients** with melanoma whose tumors had been surgically removed.
+
+| Trial component | Description |
+|------------------------------------|------------------------------------|
+| Study design | Randomized comparison |
+| Experimental group | Personalized mRNA vaccine plus pembrolizumab |
+| Comparison group | Placebo plus pembrolizumab |
+| Allocation | Approximately two-thirds experimental, one-third comparison |
+| Vaccine administration | Nine doses, described in the podcast as approximately every three weeks |
+| Reported follow-up | Two-year results |
+| Reported result | **42% lower relative risk of recurrence or death** in the vaccine group |
+
+The key comparison is **combination therapy versus pembrolizumab with placebo**, not vaccine versus no cancer treatment.
+
+# Interpreting the 42% Result
+
+The reporting describes a **42% relative reduction in the combined risk of recurrence or death** over the reported follow-up period. This does **not** mean that 42% of patients were cured, that the absolute risk fell by 42 percentage points, or that overall survival has been proven to improve.
+
+For a purely illustrative example, if the comparison group's risk were 20%, a 42% *relative* reduction would correspond to 11.6% in the treatment group, a difference of 8.4 percentage points. **These are hypothetical values, not the trial's observed event rates.**
+
+The reporting also describes a lower risk of distant spread. However, longer follow-up is needed to establish whether the treatment improves **overall survival**. The experimental approach was not presented as an approved routine melanoma vaccine in these sources.
+
+**Question:** Why should a health professional distinguish a relative risk reduction, an absolute risk reduction, and an improvement in overall survival?
+
+::: {.callout-note collapse="true"}
+## Answer and explanation
+
+A **relative risk reduction** describes the proportional change compared with a reference group. An **absolute risk reduction** describes the difference in event rates in percentage points and helps convey how many people may benefit. **Overall survival** measures whether patients live longer, regardless of cause of death. These outcomes answer different questions. A reported 42% relative reduction in recurrence or death does not establish a 42-percentage-point reduction or a demonstrated improvement in overall survival.
+:::
+
+# A Century of Scientific Development
+
+| Period | Development | Significance |
+|------------------------|------------------------|------------------------|
+| 1890s | William Coley explored bacterial mixtures in cancer treatment | Early attempt to stimulate an anticancer immune response |
+| 1980s onward | Immunotherapy research accelerated | Established immune responses as potential cancer treatments |
+| 1990s–2000s | Human genome sequencing and lower sequencing costs | Made tumor-specific mutation analysis more practical |
+| 2000s–2010s | Immune checkpoint inhibitors | Helped counter mechanisms by which tumors suppress immune responses |
+| COVID-19 era | Rapid development and manufacturing of mRNA vaccines | Expanded the practical ability to produce customized mRNA products |
+| 2026 | Reported randomized melanoma trial results | Encouraging evidence for preventing recurrence, with important remaining questions |
+
+**Scientific progress is cumulative:** this approach depends on advances in genetics, immunology, drug development, clinical trials, and manufacturing.
+
+# What About Other Types of Cancer?
+
+Researchers are investigating personalized cancer vaccines for pancreatic cancer, glioblastoma, kidney, bladder, and lung cancers, among others. The October 23 article describes a small early pancreatic cancer study of **16 patients** and a larger randomized trial underway.
+
+Melanoma often contains many mutations and can be particularly responsive to immune-based treatments. Success in melanoma does not establish effectiveness in other cancers. Some previous randomized cancer-vaccine trials have failed to achieve their intended outcomes.
+
+**Critical question:** Why might a vaccine work in one type of cancer but fail in another?
+
+::: {.callout-note collapse="true"}
+## Answer and explanation
+
+Cancers differ in mutation burden, available neoantigens, antigen presentation, and the ways they suppress immune responses. Melanoma often has many mutations and can respond well to immunotherapy, but other cancers may present fewer recognizable targets or have more suppressive tumor environments. Effectiveness must be demonstrated separately in appropriate clinical trials.
+:::
+
+# From Treatment to Prevention
+
+Researchers are also investigating whether vaccines could intercept cancers at earlier stages or prevent them in people with elevated inherited risk, including some people with **BRCA1/BRCA2 mutations** or **Lynch syndrome**.
+
+Unlike a vaccine designed from one patient's tumor, an **off-the-shelf** vaccine would target proteins shared across multiple patients' tumors. Such preventive strategies remain experimental in the reporting.
+
+The broader public health challenge is whether a promising individual treatment can eventually become a safe, effective, affordable, and accessible intervention.
+
+# Connecting Cancer Vaccines to Occupational Health
+
+Occupational health emphasizes **primary prevention**, including identifying and controlling carcinogenic workplace exposures before disease develops.
+
+Examples include ultraviolet radiation for outdoor workers, asbestos, respirable crystalline silica, and certain workplace chemical exposures. A new cancer therapy does not replace exposure controls, protective practices, or occupational disease surveillance.
+
+| Prevention level | Occupational health application |
+|------------------------------------|------------------------------------|
+| Primary | Eliminate or reduce carcinogenic exposures before cancer develops |
+| Secondary | Identify disease or elevated risk early through appropriate screening and surveillance |
+| Tertiary | Treat disease, reduce recurrence and complications, and support recovery and return to work |
+
+A therapeutic melanoma vaccine belongs primarily to the **tertiary prevention** discussion. It illustrates medical progress, while reminding us that preventing hazardous exposures remains essential.
+
+# Poll Everywhere: Cancer Vaccines and Public Health
+
+Please scan the Poll Everywhere QR code to participate. We will discuss these questions together.
+
+# Poll Everywhere: Cancer Vaccines and Public Health
+
+Please scan the Poll Everywhere QR code to participate. We will discuss these questions together.
+
+:::::: {.columns .poll-columns}
+::: {.column width="70%"}
+### Questions
+
+
+Before today, had you heard of a vaccine designed to treat someone who already has cancer?
+
+Which question should researchers prioritize next: long-term survival, effectiveness in other cancers, cost and access, or prevention before diagnosis? Why?
+:::
+
+:::: {.column width="30%"}
+::: poll-qr
+![Scan to participate in Poll Everywhere](poll-everywhere-response.jpg){fig-alt="Poll Everywhere participation QR code" width="100%"}
+
+**Scan to participate**
+:::
+::::
+::::::
+
+# Closing Perspective: From Smallpox to Personalized Cancer Vaccines
+
+We began this course by examining how disease, scientific observation, and vaccination transformed public health. We conclude by considering how that same scientific tradition is being extended into cancer immunotherapy.
+
+**The reported melanoma trial is promising, but it is not proof that cancer has been cured or that all cancers can be prevented with vaccines.** Good science requires us to understand the mechanism, evaluate the comparison group, interpret outcomes accurately, and acknowledge what remains unknown.
+
+For occupational health professionals, the enduring responsibility is to recognize hazards, prevent harmful exposures, evaluate evidence, and protect health throughout a worker's life. Better treatments expand our options; they do not diminish the value of prevention.
+
+------------------------------------------------------------------------
+
+# Sources and Acknowledgments
+
+- Agrawal, N. (2026, November 16). [*Finally, a Vaccine for Cancer*. The Daily, The New York Times](https://www.nytimes.com/2026/11/16/podcasts/the-daily/vaccine-cancer-melanoma.html?eafs_enabled=false).
+- Agrawal, N. (2026, October 22). [*Cancer Vaccine Cuts the Risk of Melanoma Recurrence, Drug Makers Report*. The New York Times](https://www.nytimes.com/2026/10/22/well/cancer-vaccine-melanoma-merck-moderna.html).
+- Agrawal, N. (2026, October 23). [*First-of-Its-Kind Vaccine Ushers in New Hope for Cancer Patients*. The New York Times](https://www.nytimes.com/2026/10/23/well/cancer-vaccine-melanoma-study.html).
+
+## Copyright and Third-Party Materials {.unnumbered}
+
+© 2026 Yoni Rodriguez. All rights reserved.
+
+Original lecture text, instructional organization, and teaching materials were prepared by Yoni Rodriguez for SHM 102: Occupational Health at Central Washington University.
+
+**Third-party materials:** Reporting, articles, audio, photographs, and other materials produced by *The New York Times* remain the intellectual property of The New York Times Company and/or their respective rights holders. They are not covered by the instructor's copyright. Third-party sources are linked or acknowledged for educational purposes; inclusion does not imply ownership, endorsement, or permission for redistribution.
