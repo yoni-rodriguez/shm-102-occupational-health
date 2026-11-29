@@ -1,0 +1,291 @@
+
+---
+format:
+  pdf:
+    documentclass: article
+    papersize: letter
+    fontsize: 10pt
+    pdf-engine: xelatex
+    geometry:
+      - top=0.55in
+      - bottom=0.70in
+      - left=0.60in
+      - right=0.60in
+    toc: false
+    number-sections: false
+    colorlinks: false
+    keep-tex: false
+    include-in-header:
+      text: |
+        \usepackage{array}
+        \usepackage{tabularx}
+        \usepackage{fancyhdr}
+        \usepackage{lastpage}
+
+        % General formatting
+        \setlength{\parindent}{0pt}
+        \setlength{\parskip}{3pt}
+        \setlength{\tabcolsep}{5pt}
+        \renewcommand{\arraystretch}{1.20}
+        \raggedbottom
+
+        % Copyright and footer on every page
+        \pagestyle{fancy}
+        \fancyhf{}
+
+        \fancyfoot[L]{%
+          \scriptsize
+          \copyright\ 2026 Yoni Rodriguez.\\
+          SHM 102: Occupational Health | CC BY-NC 4.0
+        }
+
+        \fancyfoot[R]{%
+          \scriptsize
+          Fall 2026\\
+          Page \thepage\ of \pageref{LastPage}
+        }
+
+        \renewcommand{\headrulewidth}{0pt}
+        \renewcommand{\footrulewidth}{0.4pt}
+        \setlength{\footskip}{28pt}
+
+        % Handwritten response lines
+        \newcommand{\answerline}{%
+          \par\nointerlineskip
+          \vspace{0.24in}%
+          \noindent\rule{\linewidth}{0.4pt}\par
+        }
+
+        % Compact section heading
+        \newcommand{\rubricheading}[1]{%
+          \par\vspace{5pt}%
+          {\large\bfseries #1}\par\vspace{3pt}%
+        }
+
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{=latex}
+% ============================================================
+% PAGE 1: RESEARCH PRESENTATION
+% ============================================================
+
+\thispagestyle{fancy}
+
+\begin{center}
+  {\Large\bfseries SHM 102: Final Project Evaluation}\\[3pt]
+  {\normalsize Occupational Health | Fall 2026}\\[2pt]
+  {\small November 30 -- December 3, 2026 | Professor Rodriguez}
+\end{center}
+
+\vspace{3pt}
+\hrule
+\vspace{7pt}
+
+\textbf{Evaluator name:} \hrulefill
+\hspace{0.2in}
+\textbf{Date:} \rule{1.15in}{0.4pt}
+
+\vspace{5pt}
+
+\textbf{Presenter(s):} \hrulefill
+
+\vspace{5pt}
+
+\textbf{Project topic:} \hrulefill
+
+\rubricheading{Part A. Research Presentation (100 points)}
+
+\textbf{Purpose:} Evaluate how effectively the presenter(s)
+apply the occupational health principles introduced
+throughout SHM 102.
+
+\begin{center}
+\small\bfseries
+Worker $\rightarrow$ Task $\rightarrow$ Hazard
+$\rightarrow$ Exposure $\rightarrow$ Health Effect
+$\rightarrow$ Risk $\rightarrow$ Controls
+\end{center}
+
+Award points based on demonstrated understanding,
+scientific reasoning, and communication. Student scores
+are advisory; Professor Rodriguez determines the official grade.
+
+\textbf{Presentation time:} 10--12 minutes presenting and
+3--5 minutes for questions and discussion (15 minutes total).
+
+\vspace{5pt}
+
+% Presentation grading rubric
+
+\begin{tabularx}{\linewidth}{
+  |>{\raggedright\arraybackslash}X
+  |>{\centering\arraybackslash}p{0.45in}
+  |>{\centering\arraybackslash}p{0.65in}|}
+
+\hline
+
+\textbf{Evaluation criterion}
+& \textbf{Max.}
+& \textbf{Score} \\ \hline
+
+\textbf{1. Occupational health problem and significance}
+\newline
+Clearly defines the issue, explains why it matters,
+and identifies the people affected.
+& 10 & \\[8pt] \hline
+
+\textbf{2. Workers, tasks, and hazard identification}
+\newline
+Identifies relevant work environments, activities,
+and potential hazards.
+& 15 & \\[8pt] \hline
+
+\textbf{3. Exposure pathways and health effects}
+\newline
+Explains how exposure or harmful conditions occur,
+potential health effects, and factors influencing risk.
+& 20 & \\[8pt] \hline
+
+\textbf{4. Evidence and scientific research}
+\newline
+Uses credible sources, supports claims, and distinguishes
+established evidence from assumptions and uncertainty.
+& 20 & \\[8pt] \hline
+
+\textbf{5. Prevention and control recommendations}
+\newline
+Recommends practical controls, explains their rationale,
+and applies the hierarchy of controls when appropriate.
+& 20 & \\[8pt] \hline
+
+\textbf{6. Presentation organization and communication}
+\newline
+Communicates information clearly using an organized
+presentation, effective visuals, and appropriate citations.
+& 10 & \\[8pt] \hline
+
+\textbf{7. Conclusions and responses to questions}
+\newline
+Summarizes findings, explains how intervention effectiveness
+could be evaluated, and responds thoughtfully to questions.
+& 5 & \\[8pt] \hline
+
+\textbf{Total presentation score}
+& \textbf{100}
+& \\[8pt] \hline
+
+\end{tabularx}
+
+\vspace{8pt}
+
+{\footnotesize
+\textit{Grading emphasis: Understanding and applying
+occupational health principles matters more than memorizing
+specialized terminology or presenting unusually complex
+technical material.}
+}
+
+% ============================================================
+% PAGE BREAK
+% ============================================================
+
+\newpage
+
+% ============================================================
+% PAGE 2: AUDIENCE FEEDBACK
+% ============================================================
+
+\thispagestyle{fancy}
+
+\begin{center}
+  {\Large\bfseries SHM 102: Final Project Evaluation}\\[3pt]
+  {\normalsize Part B. Audience Feedback (10 points)}
+\end{center}
+
+\vspace{3pt}
+\hrule
+\vspace{7pt}
+
+\textbf{Evaluator name:} \hrulefill
+\hspace{0.2in}
+\textbf{Date:} \rule{1.15in}{0.4pt}
+
+\vspace{5pt}
+
+\textbf{Presenter(s) or project topic:} \hrulefill
+
+\rubricheading{Audience Participation Expectations}
+
+An important responsibility of occupational health
+professionals is the ability to listen to, interpret,
+and critically evaluate information communicated by others.
+
+Each student must individually evaluate the other
+10 project presentations. Each evaluation is worth
+10 points, for a maximum of 100 audience feedback points.
+
+\textbf{Professional audience expectations:}
+
+\begin{itemize}
+  \setlength{\itemsep}{0pt}
+  \setlength{\parsep}{0pt}
+  \setlength{\topsep}{2pt}
+  \item Attend presentations throughout the week.
+  \item Listen attentively and minimize distractions.
+  \item Respect presenters and their classmates.
+  \item Critically evaluate the information presented.
+  \item Provide specific, thoughtful, and constructive feedback.
+\end{itemize}
+
+Attendance is necessary but is not sufficient to earn
+full credit. Students must demonstrate meaningful
+engagement through their written responses.
+
+Submit your completed evaluations at the end of each
+presentation day. Do not evaluate your own project.
+Missing a presentation results in 0/10 points for that
+evaluation, subject to approved alternative arrangements.
+
+\vspace{8pt}
+
+% Question 1
+
+\textbf{1. Occupational Health Concept or Finding (3 points)}
+
+Identify and describe one important occupational health
+concept or finding that you learned from this presentation.
+
+\answerline
+\answerline
+\answerline
+
+\vspace{8pt}
+
+% Question 2
+
+\textbf{2. Application of Occupational Health Principles (3 points)}
+
+Explain how a hazard, exposure, or health effect relates
+to the occupational health issue presented.
+
+\answerline
+\answerline
+\answerline
+
+\vspace{8pt}
+
+% Question 3
+
+\textbf{3. Critical Thinking and Constructive Feedback (4 points)}
+
+Provide one thoughtful question, observation, or
+constructive recommendation related to the presentation.
+
+\answerline
+\answerline
+\answerline
+```
